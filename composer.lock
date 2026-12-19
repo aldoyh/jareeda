@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5722e53eff3e3411518291fa6f08b65c",
+    "content-hash": "adda3e0c23415328e1b6c987a9019de2",
     "packages": [
         {
             "name": "bkwld/croppa",
@@ -9613,60 +9613,6 @@
             ],
             "time": "2026-03-12T13:56:11+00:00",
             "published-time": "2026-03-12T13:57:21+00:00"
-        },
-        {
-            "name": "typicms/news",
-            "version": "17.0.9",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/typicms/news.git",
-                "reference": "610df0e4f2cbacb2d8d47ac7c07cd1cb30c2dd72"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/typicms/news/zipball/610df0e4f2cbacb2d8d47ac7c07cd1cb30c2dd72",
-                "reference": "610df0e4f2cbacb2d8d47ac7c07cd1cb30c2dd72",
-                "shasum": ""
-            },
-            "require": {
-                "laravel/framework": "~13.0"
-            },
-            "type": "library",
-            "extra": {
-                "laravel": {
-                    "providers": [
-                        "TypiCMS\\Modules\\News\\Providers\\ModuleServiceProvider"
-                    ]
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "TypiCMS\\Modules\\News\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Samuel De Backer",
-                    "email": "sdebacker@gmail.com"
-                }
-            ],
-            "description": "A module to manage and display multilingual news articles in TypiCMS applications.",
-            "support": {
-                "issues": "https://github.com/typicms/news/issues",
-                "source": "https://github.com/typicms/news/tree/17.0.9"
-            },
-            "funding": [
-                {
-                    "url": "https://github.com/typicms",
-                    "type": "github"
-                }
-            ],
-            "time": "2026-12-08T10:15:23+00:00",
-            "published-time": "2026-12-08T10:37:56+00:00"
         },
         {
             "name": "typicms/sidebar",

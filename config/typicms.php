@@ -41,7 +41,6 @@ return [
     */
     'locales' => [
         'en' => 'en_US',
-        'ar' => 'ar_BH',
         'es' => 'es_ES',
         'fr' => 'fr_FR',
         'nl' => 'nl_NL',

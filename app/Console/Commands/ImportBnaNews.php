@@ -4,17 +4,17 @@ namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use SimpleXMLElement;
-use TypiCMS\Modules\News\Models\News;
 
-// Imports items from a Bahrain News Agency RSS file into the News module.
-// The feed must be downloaded beforehand (BNA blocks some server IPs).
+// Imports items from a Bahrain News Agency RSS file into the `news` table used by routes/web.php.
+// BNA blocks some server IPs, so the feed is downloaded elsewhere and passed in as a file.
 class ImportBnaNews extends Command
 {
-    protected $signature = 'news:import-bna {file : Path to a BNA RSS XML file}';
+    protected $signature = 'news:import-bna {file : Path to a BNA RSS XML file} {--locale=ar : Language code stored with each article}';
 
-    protected $description = 'Import Bahrain News Agency RSS items as published Arabic news';
+    protected $description = 'Import Bahrain News Agency RSS items as published news articles';
 
     public function handle(): int
     {
@@ -34,6 +34,7 @@ class ImportBnaNews extends Command
             return self::FAILURE;
         }
 
+        $language = (string) $this->option('locale');
         $created = 0;
         $skipped = 0;
 
@@ -47,25 +48,26 @@ class ImportBnaNews extends Command
                 continue;
             }
 
-            // Stable slug from the article link, so re-runs do not duplicate articles.
-            $slug = 'bna-'.substr(md5($link), 0, 16);
+            $hash = md5($link);
 
-            if (News::query()->where('slug->ar', $slug)->exists()) {
+            if (DB::table('news')->where('source_hash', $hash)->exists()) {
                 $skipped++;
 
                 continue;
             }
 
-            $summary = trim(strip_tags((string) $item->description));
-            $date = Carbon::parse((string) $item->pubDate)->format('Y-m-d');
+            $excerpt = Str::limit(trim(strip_tags((string) $item->description)), 500);
 
-            News::create([
-                'date' => $date,
-                'status' => ['ar' => 1],
-                'title' => ['ar' => $title],
-                'slug' => ['ar' => $slug],
-                'summary' => ['ar' => Str::limit($summary, 300)],
-                'body' => ['ar' => '<p>'.e($summary).'</p><p><a href="'.e($link).'" rel="noopener">Source: Bahrain News Agency</a></p>'],
+            DB::table('news')->insert([
+                'language' => $language,
+                'title' => Str::limit($title, 500, ''),
+                'source' => 'Bahrain News Agency',
+                'excerpt' => $excerpt,
+                'url' => $link,
+                'source_hash' => $hash,
+                'published_at' => Carbon::parse((string) $item->pubDate)->toDateTimeString(),
+                'created_at' => now(),
+                'updated_at' => now(),
             ]);
 
             $created++;

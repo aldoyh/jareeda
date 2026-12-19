@@ -1,36 +1,30 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Query\Expression;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('news', function (Blueprint $table): void {
             $table->id();
-            $table->date('date');
-            $table->foreignId('image_id')->nullable()->constrained('files')->nullOnDelete();
-            $table->foreignId('og_image_id')->nullable()->constrained('files')->nullOnDelete();
-            $table->json('status')->default(new Expression('(JSON_OBJECT())'));
-            $table->json('title')->default(new Expression('(JSON_OBJECT())'));
-            $table->json('slug')->default(new Expression('(JSON_OBJECT())'));
-            $table->json('summary')->default(new Expression('(JSON_OBJECT())'));
-            $table->json('body')->default(new Expression('(JSON_OBJECT())'));
+            $table->string('language', 5)->index();
+            $table->string('title', 500);
+            $table->string('source', 120)->nullable();
+            $table->text('excerpt')->nullable();
+            $table->text('url');
+            $table->char('source_hash', 32)->unique();
+            $table->dateTime('published_at')->nullable()->index();
+            $table->string('image')->nullable();
+            $table->string('image_alt')->nullable();
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::drop('news');
+        Schema::dropIfExists('news');
     }
 };
