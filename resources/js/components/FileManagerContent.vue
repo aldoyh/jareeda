@@ -158,8 +158,8 @@
 import Compressor from '@uppy/compressor';
 import Uppy from '@uppy/core';
 import '@uppy/core/css/style.min.css';
-import '@uppy/dashboard/dist/style.min.css';
-import '@uppy/image-editor/dist/style.min.css';
+import '@uppy/dashboard/css/style.min.css';
+import '@uppy/image-editor/css/style.min.css';
 import DropTarget from '@uppy/drop-target';
 import ImageEditor from '@uppy/image-editor';
 import ar from '@uppy/locales/lib/ar_SA';

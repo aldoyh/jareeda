@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <title>News – Jareeda</title>
-    <link rel="stylesheet" href="{{ asset('build/assets/public-CoFDkYn0.css') }}">
+    @vite('resources/scss/public.scss')
 </head>
 <body class="bg-white">
 <div class="container mx-auto p-6">

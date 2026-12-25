@@ -1,7 +1,9 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
+
+Route::redirect('/', '/en/news');
 
 Route::get('{locale}/news', function ($locale) {
     $articles = DB::table('news')
